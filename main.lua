@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Click GUI Library
 -- Version: 1.1.2
--- Features: Draggable Panels, Toggles, Sliders, Dropdowns, Active List
+-- Features: fix fr
 -- ============================================================================
 
 local UserInputService = game:GetService("UserInputService")
