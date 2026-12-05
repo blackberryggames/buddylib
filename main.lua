@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Click GUI Library
--- Version: 1.1.4
--- Features: Draggable Panels, Toggles, Sliders, Dropdowns, Active List
+-- Version: 1.1.5
+-- Features: moved down ui a tad
 -- ============================================================================
 
 local UserInputService = game:GetService("UserInputService")
@@ -246,7 +246,7 @@ local function CreatePanel(categoryName, startX, startY, parentGui)
     -- Body
     local body = Instance.new("Frame")
     body.Size                 = UDim2.new(1, 0, 0, 0)
-    body.Position             = UDim2.new(0, 0, 0, HeadSize + 6)
+    body.Position             = UDim2.new(0, 0, 0, HeadSize + 10)
     body.BackgroundTransparency = 1
     body.Parent               = panel
 
@@ -284,7 +284,7 @@ local function CreatePanel(categoryName, startX, startY, parentGui)
 
     local function refreshPanel()
         if not data.expanded then return end
-        local h = HeadSize + 6 + PadY + totalBodyH() + PadY
+        local h = HeadSize + 10 + PadY + totalBodyH() + PadY
         TweenService:Create(panel,
             TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
             { Size = UDim2.new(0, PanelW, 0, h) }
