@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Click GUI Library
--- Version: 1.1.1
--- Features: fixed bugs
+-- Version: 1.1.2
+-- Features: Draggable Panels, Toggles, Sliders, Dropdowns, Active List
 -- ============================================================================
 
 local UserInputService = game:GetService("UserInputService")
@@ -35,7 +35,7 @@ local RowSize  = 28         -- base row height for toggle / dropdown header
 local SliderH  = 44         -- total height of a slider row
 local PanelW   = 224
 local PadX     = 10
-local PadY     = 14         -- top + bottom padding inside body
+local PadY     = 8          -- top + bottom padding inside body
 local RowGap   = 2          -- gap between rows in UIListLayout
 
 -- ============================================================================
@@ -299,8 +299,10 @@ local function CreatePanel(categoryName, startX, startY, parentGui)
             data.expanded = not data.expanded
             arrow.Text    = data.expanded and "▼" or "▶"
             if data.expanded then
+                body.Visible = true
                 refreshPanel()
             else
+                body.Visible = false
                 TweenService:Create(panel,
                     TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
                     { Size = UDim2.new(0, PanelW, 0, HeadSize) }
