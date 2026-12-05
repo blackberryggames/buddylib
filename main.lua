@@ -1,6 +1,6 @@
 -- ============================================================================
 -- Click GUI Library
--- Version: 1.1.0
+-- Version: 1.1.1
 -- Features: Draggable Panels, Toggles, Sliders, Dropdowns, Active List
 -- ============================================================================
 
@@ -35,7 +35,7 @@ local RowSize  = 28         -- base row height for toggle / dropdown header
 local SliderH  = 44         -- total height of a slider row
 local PanelW   = 224
 local PadX     = 10
-local PadY     = 8          -- top + bottom padding inside body
+local PadY     = 14         -- top + bottom padding inside body
 local RowGap   = 2          -- gap between rows in UIListLayout
 
 -- ============================================================================
