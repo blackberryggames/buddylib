@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Click GUI Library
--- Version: 1.1.3
--- Features: BROOOO IM SRRY
+-- Version: 1.1.4
+-- Features: Draggable Panels, Toggles, Sliders, Dropdowns, Active List
 -- ============================================================================
 
 local UserInputService = game:GetService("UserInputService")
@@ -35,7 +35,7 @@ local RowSize  = 28         -- base row height for toggle / dropdown header
 local SliderH  = 44         -- total height of a slider row
 local PanelW   = 224
 local PadX     = 10
-local PadY     = 16         -- top + bottom padding inside body
+local PadY     = 8          -- top + bottom padding inside body
 local RowGap   = 2          -- gap between rows in UIListLayout
 
 -- ============================================================================
@@ -246,7 +246,7 @@ local function CreatePanel(categoryName, startX, startY, parentGui)
     -- Body
     local body = Instance.new("Frame")
     body.Size                 = UDim2.new(1, 0, 0, 0)
-    body.Position             = UDim2.new(0, 0, 0, HeadSize)
+    body.Position             = UDim2.new(0, 0, 0, HeadSize + 6)
     body.BackgroundTransparency = 1
     body.Parent               = panel
 
@@ -284,7 +284,7 @@ local function CreatePanel(categoryName, startX, startY, parentGui)
 
     local function refreshPanel()
         if not data.expanded then return end
-        local h = HeadSize + PadY + totalBodyH() + PadY
+        local h = HeadSize + 6 + PadY + totalBodyH() + PadY
         TweenService:Create(panel,
             TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
             { Size = UDim2.new(0, PanelW, 0, h) }
@@ -692,7 +692,7 @@ function Library:CreateWindow(config)
         Panels      = {},
         Screen      = Screen,
         Blur        = Blur,
-        PanelOffset = 44,
+        PanelOffset = 60,
     }
 
     local function setVisible(v)
